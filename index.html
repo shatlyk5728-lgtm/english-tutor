@@ -37,6 +37,7 @@ textarea{min-height:155px;resize:vertical;line-height:1.6}.unit-row{display:flex
 footer{text-align:center;color:#8f856d;font-size:.8rem;padding:30px 0 10px}
 @media(max-width:620px){main{padding-top:10px}.tabs{gap:5px}.tabs button{font-size:.82rem;padding:10px 4px}.word-row{grid-template-columns:1fr 1fr;gap:4px 10px}.word-row button{grid-column:1/-1;justify-self:end;padding:0 8px}.answers{grid-template-columns:1fr}.toolbar{align-items:stretch}.toolbar button{flex:1}.unit-row select{max-width:none;flex:1}.quiz-actions{display:grid;grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:no-preference){button,details,.panel{transition:background .18s,border-color .18s,transform .18s}button:hover{border-color:var(--gold)}.primary:hover{transform:translateY(-1px)}}
+#login:has(+ main:target){display:none!important}
 </style>
 </head>
 <body>
@@ -49,11 +50,11 @@ footer{text-align:center;color:#8f856d;font-size:.8rem;padding:30px 0 10px}
   <div style="color:var(--gold);font-weight:700">by Shatlyk Nurlyyew (Нурлыев)</div>
   <p>Добро пожаловать! Welcome!<br>Английский Pre-Intermediate</p>
   <input id="name" autocomplete="given-name" placeholder="Ваше имя" aria-label="Ваше имя">
-  <button class="primary" id="enter" type="button" onclick="document.getElementById('login').hidden=true;document.body.style.overflow='auto';">Войти</button>
+  <a class="primary" id="enter" href="#home" style="display:inline-block;text-decoration:none">Войти</a>
   <div class="small" style="margin-top:14px">Ваш прогресс хранится на этом устройстве.</div>
  </div>
 </div>
-<main>
+<main id="home">
 <header class="hero">
  <div class="eyebrow">Personal English tutor · A2–B1</div>
  <h1>English Tutor</h1>
