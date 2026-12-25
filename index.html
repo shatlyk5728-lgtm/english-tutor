@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a08">
 <meta name="description" content="Tutor — самостоятельное изучение английского уровня Pre-Intermediate. Слова, грамматика, тренировка и Workbook.">
-<title>Tutor by Shatlik Nurlyev — Pre-Intermediate</title>
+<title>Tutor by Shatlyk Nurlyyew — Pre-Intermediate</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0a08;--panel:#15130f;--panel2:#1d1911;--ink:#f7f0df;--muted:#b9ae91;--gold:#e4bd61;--gold2:#f4d98e;--line:#4a3c20;--ok:#9ed6a3;--bad:#f0a09a;--shadow:0 18px 50px #0008}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2c2413 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -46,17 +46,17 @@ footer{text-align:center;color:#8f856d;font-size:.8rem;padding:30px 0 10px}
   <div class="brand-mark" aria-hidden="true">T</div>
   <div class="eyebrow">English learning studio</div>
   <h1>Tutor</h1>
-  <div style="color:var(--gold);font-weight:700">by Shatlik Nurlyev (Нурлыев)</div>
+  <div style="color:var(--gold);font-weight:700">by Shatlyk Nurlyyew (Нурлыев)</div>
   <p>Добро пожаловать! Welcome!<br>Английский Pre-Intermediate</p>
   <input id="name" autocomplete="given-name" placeholder="Ваше имя" aria-label="Ваше имя">
-  <button class="primary" id="enter">Войти</button>
+  <button class="primary" id="enter" type="button">Войти</button>
   <div class="small" style="margin-top:14px">Ваш прогресс хранится на этом устройстве.</div>
  </div>
 </div>
 <main>
 <header class="hero">
  <div class="eyebrow">Personal English tutor · A2–B1</div>
- <h1>Tutor by Shatlik Nurlyev</h1>
+ <h1>Tutor by Shatlyk Nurlyyew</h1>
  <p id="hello">Английский Pre-Intermediate — учись в своём темпе.</p>
  <span class="tag">WORDS · GRAMMAR · PRACTICE · WORKBOOK</span>
 </header>
@@ -97,7 +97,7 @@ footer{text-align:center;color:#8f856d;font-size:.8rem;padding:30px 0 10px}
   <p class="small">Текст автоматически сохраняется в localStorage отдельно для каждого раздела.</p>
  </div>
 </section>
-<footer>© Tutor by Shatlik Nurlyev · Автономное приложение · Данные остаются в вашем браузере</footer>
+<footer>© Tutor by Shatlyk Nurlyyew · Автономное приложение · Данные остаются в вашем браузере</footer>
 </main>
 <script>
 const W={
@@ -141,7 +141,7 @@ const G=[
 ["Present Simple Passive","Что обычно делают; кто делает, не так важно.","am / is / are + 3-я форма","English is spoken in many countries.|На английском говорят во многих странах.","Исполнителя вводим словом by."],
 ["Past Simple Passive","Что было сделано в прошлом.","was / were + 3-я форма","This house was built in 1990.|Этот дом построили в 1990 году.","was — для единственного числа, were — для множественного и you."]];
 const $=id=>document.getElementById(id);
-const STORE='tutorShatlik_v2';
+const STORE='tutorShatlyk_v2';
 let state={};
 try{state=JSON.parse(localStorage.getItem(STORE)||'{}')||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch(e){return false}};
@@ -285,7 +285,7 @@ function loadWorkbook(){
  const host=$('workbookTasks');host.innerHTML='';const h=document.createElement('h3');h.textContent=u.title;h.style.color='var(--gold2)';host.append(h);
  u.tasks.forEach((task,i)=>{const item=document.createElement('div');item.className='workbook-item';const q=document.createElement('p');q.textContent=(i+1)+'. '+task;const details=document.createElement('details');details.className='key';const sum=document.createElement('summary');sum.textContent='Показать ответ';const ans=document.createElement('p');ans.textContent=u.answers[i];details.append(sum,ans);item.append(q,details);host.append(item)});
 }
-$('enter').onclick=()=>{const name=$('name').value.trim();if(name){state.name=name;save()}$('hello').textContent=name?'Здравствуйте, '+name+'! Готовы заниматься?':'Английский Pre-Intermediate — учись в своём темпе.';$('login').hidden=true};
+$('enter').addEventListener('click',()=>{const name=$('name').value.trim();if(name){state.name=name;save()}$('hello').textContent=name?'Здравствуйте, '+name+'! Готовы заниматься?':'Английский Pre-Intermediate — учись в своём темпе.';$('login').hidden=true;document.body.style.overflow='auto';});
 $('name').value=state.name||'';$('name').addEventListener('keydown',e=>{if(e.key==='Enter')$('enter').click()});
 renderGrammar();renderWorkbook();drawWords();allPairs=parseWords().flatMap(g=>g.pairs);nextQuiz();
 if(state.name){$('hello').textContent='Здравствуйте, '+state.name+'! Готовы заниматься?';$('login').hidden=true}
